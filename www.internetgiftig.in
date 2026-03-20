@@ -1,0 +1,3756 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IG - Internet Gift | Free Data Gifting Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6B6B;
+            --accent: #4ECDC4;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --light: #F8F9FA;
+            --jio: #00529B;
+            --airtel: #EB2127;
+            --vi: #8DC63F;
+            --bsnl: #FF6600;
+            --gold: #FFD700;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           ANIMATED BACKGROUND
+           ============================================ */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #16213e 100%);
+            overflow: hidden;
+        }
+
+        /* Floating Orbs */
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: floatOrb 25s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(45deg, var(--primary), #8B5CF6);
+            top: -150px;
+            left: -150px;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            top: 60%;
+            right: -150px;
+            animation-delay: -8s;
+        }
+
+        .orb-3 {
+            width: 450px;
+            height: 450px;
+            background: linear-gradient(45deg, var(--accent), #00D9FF);
+            bottom: -150px;
+            left: 30%;
+            animation-delay: -16s;
+        }
+
+        .orb-4 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, var(--gold), var(--secondary));
+            top: 40%;
+            left: 50%;
+            animation-delay: -12s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            20% { transform: translate(80px, 60px) rotate(90deg) scale(1.1); }
+            40% { transform: translate(-40px, 100px) rotate(180deg) scale(0.9); }
+            60% { transform: translate(60px, -40px) rotate(270deg) scale(1.05); }
+            80% { transform: translate(-80px, -60px) rotate(360deg) scale(1); }
+        }
+
+        /* Grid Pattern */
+        .grid-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(108, 99, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(108, 99, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        /* Stars */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            animation: floatParticle var(--duration) linear infinite;
+            animation-delay: var(--delay);
+            opacity: 0.6;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 30px rgba(108, 99, 255, 0.5);
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            -webkit-text-fill-color: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+        }
+
+        .nav-links a i {
+            margin-right: 8px;
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #8B5CF6);
+            color: white;
+            box-shadow: 0 5px 25px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(108, 99, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid var(--primary);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            color: var(--dark);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(255, 215, 0, 0.5);
+        }
+
+        .google-btn {
+            background: white;
+            color: #333;
+            width: 100%;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .google-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .google-btn img {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Notification Button */
+        .notification-btn {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .notification-btn:hover {
+            background: var(--primary);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            background: var(--secondary);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+        }
+
+        /* ============================================
+           PAGES
+           ============================================ */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 100px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================
+           AUTH PAGES
+           ============================================ */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 120px 20px 50px;
+        }
+
+        .auth-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 50px;
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--primary), transparent, var(--accent), transparent);
+            animation: rotate 4s linear infinite;
+            opacity: 0.1;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .auth-box > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .auth-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .auth-header p {
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        .auth-header .emoji {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            animation: bounce 2s ease infinite;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group label i {
+            margin-right: 8px;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.1);
+            box-shadow: 0 0 20px rgba(108, 99, 255, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-group select option {
+            background: var(--dark);
+            color: white;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .divider span {
+            padding: 0 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #aaa;
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ============================================
+           HOME PAGE
+           ============================================ */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #aaa;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(108, 99, 255, 0.2);
+        }
+
+        .stat-card .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .stat-card p {
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2 .emoji {
+            animation: bounce 1s ease infinite;
+        }
+
+        .section-title p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        /* ============================================
+           BRANDS SECTION
+           ============================================ */
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .brand-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 2px solid transparent;
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .brand-card:hover::before {
+            opacity: 1;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-15px) scale(1.02);
+        }
+
+        .brand-card.jio {
+            border-color: var(--jio);
+        }
+
+        .brand-card.jio:hover {
+            box-shadow: 0 25px 60px rgba(0, 82, 155, 0.4);
+        }
+
+        .brand-card.airtel {
+            border-color: var(--airtel);
+        }
+
+        .brand-card.airtel:hover {
+            box-shadow: 0 25px 60px rgba(235, 33, 39, 0.4);
+        }
+
+        .brand-card.vi {
+            border-color: var(--vi);
+        }
+
+        .brand-card.vi:hover {
+            box-shadow: 0 25px 60px rgba(141, 198, 63, 0.4);
+        }
+
+        .brand-card.bsnl {
+            border-color: var(--bsnl);
+        }
+
+        .brand-card.bsnl:hover {
+            box-shadow: 0 25px 60px rgba(255, 102, 0, 0.4);
+        }
+
+        .brand-card .brand-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            transition: transform 0.4s ease;
+        }
+
+        .brand-card:hover .brand-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .brand-card.jio .brand-icon { color: var(--jio); }
+        .brand-card.airtel .brand-icon { color: var(--airtel); }
+        .brand-card.vi .brand-icon { color: var(--vi); }
+        .brand-card.bsnl .brand-icon { color: var(--bsnl); }
+
+        .brand-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .brand-card p {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .brand-card .brand-stats {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .brand-stats span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .brand-stats i {
+            color: var(--accent);
+        }
+
+        /* ============================================
+           QUICK ACTIONS
+           ============================================ */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .action-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .action-card:hover {
+            background: rgba(108, 99, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateX(15px);
+        }
+
+        .action-card .icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: transform 0.4s ease;
+        }
+
+        .action-card:hover .icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .action-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .action-card p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           TOOLS SECTION
+           ============================================ */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 20px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            padding: 40px;
+            transition: all 0.4s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 25px 60px rgba(108, 99, 255, 0.2);
+        }
+
+        .tool-card .tool-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .tool-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .tool-card p {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           CHAT SECTION
+           ============================================ */
+        .chat-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 25px;
+            min-height: calc(100vh - 150px);
+        }
+
+        .chat-sidebar {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-sidebar-header {
+            padding: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .chat-sidebar-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .chat-search {
+            position: relative;
+        }
+
+        .chat-search input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .chat-search i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        .chat-users {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .chat-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-user:hover,
+        .chat-user.active {
+            background: rgba(108, 99, 255, 0.2);
+        }
+
+        .chat-user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .online-indicator {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border: 3px solid var(--dark);
+            border-radius: 50%;
+        }
+
+        .chat-user-info {
+            flex: 1;
+        }
+
+        .chat-user-info h4 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .chat-user-info p {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .chat-user-meta {
+            text-align: right;
+        }
+
+        .chat-user-meta .time {
+            color: #666;
+            font-size: 0.75rem;
+        }
+
+        .chat-user-meta .unread {
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+
+        /* Chat Main */
+        .chat-main {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-header-info {
+            flex: 1;
+        }
+
+        .chat-header-info h3 {
+            font-size: 1.2rem;
+        }
+
+        .chat-header-info p {
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+
+        .chat-header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .chat-header-actions button {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-header-actions button:hover {
+            background: var(--primary);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--primary), #8B5CF6);
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 8px;
+            display: block;
+        }
+
+        .message-date {
+            text-align: center;
+            color: #666;
+            font-size: 0.8rem;
+            padding: 10px 0;
+        }
+
+        .chat-input-container {
+            padding: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .chat-input-container input {
+            flex: 1;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .chat-input-container button {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input-container button:hover {
+            transform: scale(1.1);
+        }
+
+        .empty-chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .empty-chat i {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        /* ============================================
+           PROFILE PAGE
+           ============================================ */
+        .profile-header {
+            text-align: center;
+            padding: 50px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 4rem;
+            color: white;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(108, 99, 255, 0.4);
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .profile-email {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .profile-phone {
+            color: var(--accent);
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        .profile-phone i {
+            margin-right: 8px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat h4 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .profile-stat p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* History List */
+        .history-list {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            border-color: var(--primary);
+            transform: translateX(10px);
+        }
+
+        .history-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .history-icon.sent {
+            background: rgba(235, 33, 39, 0.2);
+            color: var(--secondary);
+        }
+
+        .history-icon.received {
+            background: rgba(78, 205, 196, 0.2);
+            color: var(--accent);
+        }
+
+        .history-details {
+            flex: 1;
+        }
+
+        .history-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .history-details p {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .history-amount {
+            text-align: right;
+        }
+
+        .history-amount h4 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 3px;
+        }
+
+        .history-amount p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* ============================================
+           NOTIFICATIONS PAGE
+           ============================================ */
+        .notifications-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .notification-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .notification-item:hover {
+            border-color: var(--primary);
+        }
+
+        .notification-item.unread {
+            border-left: 4px solid var(--primary);
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .notification-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .notification-icon.gift {
+            background: rgba(78, 205, 196, 0.2);
+            color: var(--accent);
+        }
+
+        .notification-icon.system {
+            background: rgba(108, 99, 255, 0.2);
+            color: var(--primary);
+        }
+
+        .notification-icon.alert {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--secondary);
+        }
+
+        .notification-icon.success {
+            background: rgba(46, 213, 115, 0.2);
+            color: #2ed573;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-content h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .notification-content p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .notification-time {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* ============================================
+           MODALS
+           ============================================ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: rgba(30, 30, 50, 0.98);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            width: 100%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalPop 0.4s ease;
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-header h3 {
+            font-size: 1.6rem;
+        }
+
+        .modal-header h3 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--secondary);
+            transform: rotate(90deg);
+        }
+
+        /* Gift Amounts */
+        .gift-amounts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .gift-amount {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gift-amount:hover,
+        .gift-amount.selected {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .gift-amount h4 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+
+        .gift-amount p {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* User Result */
+        .user-result {
+            background: rgba(78, 205, 196, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .user-result.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .user-result h4 {
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .user-result p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .user-result.error {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .user-result.error h4 {
+            color: var(--secondary);
+        }
+
+        /* Balance Display */
+        .balance-display {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.2), rgba(108, 99, 255, 0.2));
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .balance-display h2 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .balance-display p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Calculator Tools */
+        .calculator-result {
+            background: rgba(78, 205, 196, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .calculator-result h4 {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .calculator-result p {
+            color: #888;
+        }
+
+        /* ============================================
+           TOAST NOTIFICATIONS
+           ============================================ */
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: rgba(30, 30, 50, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: toastSlide 0.4s ease;
+            min-width: 320px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes toastSlide {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast i {
+            font-size: 1.5rem;
+        }
+
+        .toast.success i { color: var(--accent); }
+        .toast.success { border-color: var(--accent); }
+
+        .toast.error i { color: var(--secondary); }
+        .toast.error { border-color: var(--secondary); }
+
+        .toast.info i { color: var(--primary); }
+        .toast.info { border-color: var(--primary); }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-content h4 {
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+
+        .toast-content p {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 60px 5% 30px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #888;
+            font-size: 0.9rem;
+            line-height: 2;
+            text-decoration: none;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-bottom p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(26, 26, 46, 0.98);
+                flex-direction: column;
+                padding: 30px;
+                gap: 20px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .chat-container {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-sidebar {
+                display: none;
+            }
+
+            .chat-sidebar.active {
+                display: flex;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 1500;
+                border-radius: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gift-amounts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .profile-stats {
+                gap: 30px;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .profile-name {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-buttons .btn {
+                padding: 12px 25px;
+                font-size: 0.95rem;
+            }
+
+            .stat-card h3 {
+                font-size: 1.8rem;
+            }
+
+            .brands-grid,
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                padding: 25px;
+            }
+
+            .profile-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        /* ============================================
+           SCROLLBAR
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary), var(--accent));
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* ============================================
+           LOADING SPINNER
+           ============================================ */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #888;
+        }
+
+        .empty-state p {
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+        <div class="bg-orb orb-4"></div>
+    </div>
+    <div class="grid-pattern"></div>
+    <div class="stars-container" id="starsContainer"></div>
+    <div class="particles" id="particlesContainer"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo" onclick="showPage('home')" style="cursor: pointer;">
+            <div class="logo-icon"><i class="fas fa-gift"></i></div>
+            IG
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#" onclick="showPage('home')" class="active" data-page="home"><i class="fas fa-home"></i> Home</a>
+            <a href="#" onclick="showPage('brands')" data-page="brands"><i class="fas fa-network-wired"></i> Brands</a>
+            <a href="#" onclick="showPage('tools')" data-page="tools"><i class="fas fa-tools"></i> Tools</a>
+            <a href="#" onclick="showPage('chat')" data-page="chat"><i class="fas fa-comments"></i> Chat</a>
+            <a href="#" onclick="showPage('history')" data-page="history"><i class="fas fa-history"></i> History</a>
+        </div>
+        <div class="nav-buttons">
+            <button class="notification-btn" onclick="showPage('notifications')" id="notifBtn" style="display: none;">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge" id="notifBadge">0</span>
+            </button>
+            <button class="btn btn-secondary" onclick="showPage('login')" id="loginBtn">Login</button>
+            <button class="btn btn-primary" onclick="showPage('signup')" id="signupBtn">Sign Up</button>
+            <button class="btn btn-secondary" onclick="showPage('profile')" id="profileBtn" style="display: none;">
+                <i class="fas fa-user"></i>
+            </button>
+            <button class="btn btn-secondary" onclick="logout()" id="logoutBtn" style="display: none;">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================
+         LOGIN PAGE
+         ============================================ -->
+    <div class="page" id="loginPage">
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-header">
+                    <div class="emoji">👋</div>
+                    <h2>Welcome Back!</h2>
+                    <p>Login to continue gifting internet</p>
+                </div>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" placeholder="Enter your email" required id="loginEmail">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" placeholder="Enter your password" required id="loginPassword">
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div class="divider"><span>or continue with</span></div>
+                <button class="btn google-btn" onclick="handleGoogleLogin()">
+                    <img src="https://www.google.com/favicon.ico" alt="Google" onerror="this.style.display='none'">
+                    <i class="fab fa-google"></i>
+                    Continue with Google
+                </button>
+                <p class="auth-footer">
+                    Don't have an account? <a href="#" onclick="showPage('signup')">Sign Up Free</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SIGNUP PAGE
+         ============================================ -->
+    <div class="page" id="signupPage">
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-header">
+                    <div class="emoji">🚀</div>
+                    <h2>Create Account</h2>
+                    <p>Join IG and start gifting internet for free</p>
+                </div>
+                <form onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required id="signupName">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" placeholder="Enter 10-digit phone number" required id="signupPhone" maxlength="10">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-network-wired"></i> Select Your Brand</label>
+                        <select required id="signupBrand">
+                            <option value="">Choose your network provider</option>
+                            <option value="Jio">📡 Jio</option>
+                            <option value="Airtel">📶 Airtel</option>
+                            <option value="Vi">📱 Vi (Vodafone-Idea)</option>
+                            <option value="BSNL">📞 BSNL</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" placeholder="Enter your email" required id="signupEmail">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" placeholder="Create a strong password" required id="signupPassword" minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-btn">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+                <div class="divider"><span>or continue with</span></div>
+                <button class="btn google-btn" onclick="handleGoogleLogin()">
+                    <img src="https://www.google.com/favicon.ico" alt="Google" onerror="this.style.display='none'">
+                    <i class="fab fa-google"></i>
+                    Continue with Google
+                </button>
+                <p class="auth-footer">
+                    Already have an account? <a href="#" onclick="showPage('login')">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         HOME PAGE
+         ============================================ -->
+    <div class="page active" id="homePage">
+        <div class="hero">
+            <div class="hero-badge">✨ 100% Free Service - No Hidden Charges</div>
+            <h1>Share Internet,<br><span class="gradient-text">Spread Joy! 🎁</span></h1>
+            <p>Gift your unused internet data to friends and family. No charges, no fees - just share the love and stay connected together!</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" style="padding: 18px 45px; font-size: 1.15rem;" onclick="openGiftModal()">
+                    <i class="fas fa-gift"></i> Send Gift Now
+                </button>
+                <button class="btn btn-secondary" style="padding: 18px 45px; font-size: 1.15rem;" onclick="showPage('brands')">
+                    <i class="fas fa-explore"></i> Explore Brands
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <h3 id="totalUsers">2,847</h3>
+                <p>Active Users</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon"><i class="fas fa-database"></i></div>
+                <h3 id="totalData">15.8 TB</h3>
+                <p>Total Data Gifted</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon"><i class="fas fa-handshake"></i></div>
+                <h3 id="totalGifts">48.2K</h3>
+                <p>Gift Transactions</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon"><i class="fas fa-globe"></i></div>
+                <h3>4</h3>
+                <p>Network Brands</p>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>Quick Actions ⚡</h2>
+            <p>Choose what you want to do</p>
+        </div>
+
+        <div class="quick-actions">
+            <div class="action-card" onclick="openGiftModal()">
+                <div class="icon"><i class="fas fa-paper-plane"></i></div>
+                <div>
+                    <h4>Send Gift</h4>
+                    <p>Send internet to a friend</p>
+                </div>
+            </div>
+            <div class="action-card" onclick="openReceiveModal()">
+                <div class="icon"><i class="fas fa-download"></i></div>
+                <div>
+                    <h4>Receive Gift</h4>
+                    <p>Get data from friends</p>
+                </div>
+            </div>
+            <div class="action-card" onclick="showPage('tools')">
+                <div class="icon"><i class="fas fa-calculator"></i></div>
+                <div>
+                    <h4>Data Calculator</h4>
+                    <p>Calculate data usage</p>
+                </div>
+            </div>
+            <div class="action-card" onclick="showPage('chat')">
+                <div class="icon"><i class="fas fa-comments"></i></div>
+                <div>
+                    <h4>Chat with Friends</h4>
+                    <p>Connect and communicate</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">IG - Internet Gift</div>
+                    <p>Making internet sharing simple, free, and accessible for everyone. Share what you have, help who you can.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#" onclick="showPage('home')">Home</a>
+                    <a href="#" onclick="showPage('brands')">Brands</a>
+                    <a href="#" onclick="showPage('tools')">Tools</a>
+                    <a href="#" onclick="showPage('chat')">Chat</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">FAQs</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Report Issue</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 IG - Internet Gift. All rights reserved. Made with ❤️ for everyone.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         BRANDS PAGE
+         ============================================ -->
+    <div class="page" id="brandsPage">
+        <div class="section-title">
+            <h2>Network Brands 📡</h2>
+            <p>Select your network provider. Remember, you can only gift to users of the same brand!</p>
+        </div>
+
+        <div class="brands-grid">
+            <div class="brand-card jio" onclick="selectBrand('Jio')">
+                <div class="brand-icon"><i class="fas fa-broadcast-tower"></i></div>
+                <h3>Jio</h3>
+                <p>Transfer data only between Jio users</p>
+                <div class="brand-stats">
+                    <span><i class="fas fa-users"></i> 1,245 Users</span>
+                    <span><i class="fas fa-gift"></i> 5.2 TB</span>
+                </div>
+            </div>
+            <div class="brand-card airtel" onclick="selectBrand('Airtel')">
+                <div class="brand-icon"><i class="fas fa-signal"></i></div>
+                <h3>Airtel</h3>
+                <p>Transfer data only between Airtel users</p>
+                <div class="brand-stats">
+                    <span><i class="fas fa-users"></i> 892 Users</span>
+                    <span><i class="fas fa-gift"></i> 3.8 TB</span>
+                </div>
+            </div>
+            <div class="brand-card vi" onclick="selectBrand('Vi')">
+                <div class="brand-icon"><i class="fas fa-wifi"></i></div>
+                <h3>Vi (Vodafone-Idea)</h3>
+                <p>Transfer data only between Vi users</p>
+                <div class="brand-stats">
+                    <span><i class="fas fa-users"></i> 421 Users</span>
+                    <span><i class="fas fa-gift"></i> 1.5 TB</span>
+                </div>
+            </div>
+            <div class="brand-card bsnl" onclick="selectBrand('BSNL')">
+                <div class="brand-icon"><i class="fas fa-tower-broadcast"></i></div>
+                <h3>BSNL</h3>
+                <p>Transfer data only between BSNL users</p>
+                <div class="brand-stats">
+                    <span><i class="fas fa-users"></i> 289 Users</span>
+                    <span><i class="fas fa-gift"></i> 1.1 TB</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         TOOLS PAGE
+         ============================================ -->
+    <div class="page" id="toolsPage">
+        <div class="section-title">
+            <h2>Useful Tools 🔧</h2>
+            <p>Calculate, track, and manage your internet data efficiently</p>
+        </div>
+
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-calculator"></i></div>
+                <h3>Data Calculator</h3>
+                <p>Calculate how much data you need for streaming videos, music, social media, gaming, and more activities.</p>
+                <button class="btn btn-primary" onclick="openCalculator()">
+                    <i class="fas fa-rocket"></i> Use Tool
+                </button>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-chart-pie"></i></div>
+                <h3>Usage Tracker</h3>
+                <p>Track your daily data consumption and get insights on which apps use the most data.</p>
+                <button class="btn btn-primary" onclick="openUsageTracker()">
+                    <i class="fas fa-rocket"></i> Use Tool
+                </button>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-bell"></i></div>
+                <h3>Expiry Alert</h3>
+                <p>Set reminders for when your data pack is about to expire so you never lose unused data.</p>
+                <button class="btn btn-primary" onclick="openExpiryAlert()">
+                    <i class="fas fa-rocket"></i> Use Tool
+                </button>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-users"></i></div>
+                <h3>Split Data</h3>
+                <p>Split your data equally among multiple friends for group trips or shared households.</p>
+                <button class="btn btn-primary" onclick="openSplitData()">
+                    <i class="fas fa-rocket"></i> Use Tool
+                </button>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-gift"></i></div>
+                <h3>Gift History</h3>
+                <p>View your complete gift transaction history including sent and received data.</p>
+                <button class="btn btn-primary" onclick="showPage('history')">
+                    <i class="fas fa-rocket"></i> View History
+                </button>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon"><i class="fas fa-search"></i></div>
+                <h3>User Lookup</h3>
+                <p>Search for users by phone number to find friends and send them gifts.</p>
+                <button class="btn btn-primary" onclick="openUserLookup()">
+                    <i class="fas fa-rocket"></i> Search
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         HISTORY PAGE
+         ============================================ -->
+    <div class="page" id="historyPage">
+        <div class="section-title">
+            <h2>Gift History 📜</h2>
+            <p>View all your gift transactions - sent and received</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="filterHistory('all')">All</button>
+            <button class="tab-btn" onclick="filterHistory('sent')">Sent</button>
+            <button class="tab-btn" onclick="filterHistory('received')">Received</button>
+        </div>
+
+        <div class="history-list" id="historyContainer">
+            <!-- History items will be loaded here -->
+        </div>
+    </div>
+
+    <!-- ============================================
+         CHAT PAGE
+         ============================================ -->
+    <div class="page" id="chatPage">
+        <div class="chat-container">
+            <div class="chat-sidebar" id="chatSidebar">
+                <div class="chat-sidebar-header">
+                    <h3><i class="fas fa-users"></i> Friends</h3>
+                    <div class="chat-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search friends..." oninput="searchUsers(this.value)">
+                    </div>
+                </div>
+                <div class="chat-users" id="chatUsersList">
+                    <!-- Users will be loaded here -->
+                </div>
+            </div>
+            <div class="chat-main">
+                <div class="chat-header" id="chatHeader">
+                    <div class="empty-chat" style="flex: 1; display: flex;">
+                        <i class="fas fa-comments"></i>
+                        <p>Select a user to start chatting</p>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will appear here -->
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" placeholder="Type a message..." id="messageInput" onkeypress="handleEnter(event)">
+                    <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PROFILE PAGE
+         ============================================ -->
+    <div class="page" id="profilePage">
+        <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <h2 class="profile-name" id="profileName">User Name</h2>
+            <p class="profile-email" id="profileEmail">user@email.com</p>
+            <p class="profile-phone" id="profilePhone">
+                <i class="fas fa-phone"></i> Phone Number
+            </p>
+            <div class="profile-stats">
+                <div class="profile-stat">
+                    <h4 id="profileSent">0 MB</h4>
+                    <p>Data Sent</p>
+                </div>
+                <div class="profile-stat">
+                    <h4 id="profileReceived">0 MB</h4>
+                    <p>Data Received</p>
+                </div>
+                <div class="profile-stat">
+                    <h4 id="profileGifts">0</h4>
+                    <p>Total Gifts</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('history')">Gift History</button>
+            <button class="tab-btn" onclick="showTab('settings')">Settings</button>
+            <button class="tab-btn" onclick="showTab('mybrand')">My Brand</button>
+        </div>
+
+        <div class="history-list" id="historyTab">
+            <div id="profileHistoryContainer">
+                <!-- History items will be loaded here -->
+            </div>
+        </div>
+
+        <div class="history-list" id="settingsTab" style="display: none;">
+            <div class="tool-card" style="margin-bottom: 20px;">
+                <h3><i class="fas fa-bell"></i> Notifications</h3>
+                <p>Manage your notification preferences</p>
+                <label style="display: flex; align-items: center; gap: 10px; margin-top: 15px; cursor: pointer;">
+                    <input type="checkbox" checked id="emailNotif"> Email notifications
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; margin-top: 10px; cursor: pointer;">
+                    <input type="checkbox" checked id="pushNotif"> Push notifications
+                </label>
+            </div>
+            <div class="tool-card" style="margin-bottom: 20px;">
+                <h3><i class="fas fa-shield-alt"></i> Privacy</h3>
+                <p>Control your privacy settings</p>
+                <label style="display: flex; align-items: center; gap: 10px; margin-top: 15px; cursor: pointer;">
+                    <input type="checkbox" checked id="showOnline"> Show online status
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; margin-top: 10px; cursor: pointer;">
+                    <input type="checkbox" checked id="allowGifts"> Allow gift requests
+                </label>
+            </div>
+            <button class="btn btn-secondary" onclick="logout()" style="width: 100%;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+
+        <div class="history-list" id="mybrandTab" style="display: none;">
+            <div class="brand-card" id="myBrandCard" style="cursor: default;">
+                <div class="brand-icon"><i class="fas fa-network-wired"></i></div>
+                <h3 id="myBrandName">Your Brand</h3>
+                <p>You can only gift/receive from users of the same brand</p>
+                <div class="brand-stats">
+                    <span><i class="fas fa-arrow-up"></i> Sent: <span id="myBrandSent">0 MB</span></span>
+                    <span><i class="fas fa-arrow-down"></i> Received: <span id="myBrandReceived">0 MB</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         NOTIFICATIONS PAGE
+         ============================================ -->
+    <div class="page" id="notificationsPage">
+        <div class="section-title">
+            <h2>Notifications 🔔</h2>
+        </div>
+        <div class="notifications-container" id="notificationsList">
+            <!-- Notifications will be loaded here -->
+        </div>
+    </div>
+
+    <!-- ============================================
+         GIFT MODAL
+         ============================================ -->
+    <div class="modal-overlay" id="giftModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-gift"></i> Send Internet Gift</h3>
+                <button class="modal-close" onclick="closeGiftModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form onsubmit="sendGift(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Recipient's Phone Number</label>
+                    <input type="tel" placeholder="Enter 10-digit phone number" required id="recipientPhone" maxlength="10" oninput="lookupUser()">
+                    <div class="user-result" id="userResult">
+                        <h4 id="lookupName"></h4>
+                        <p id="lookupBrand"></p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-database"></i> Select Amount</label>
+                    <div class="gift-amounts">
+                        <div class="gift-amount" onclick="selectAmount(this, 50)">
+                            <h4>50 MB</h4>
+                            <p>Small</p>
+                        </div>
+                        <div class="gift-amount" onclick="selectAmount(this, 100)">
+                            <h4>100 MB</h4>
+                            <p>Small</p>
+                        </div>
+                        <div class="gift-amount" onclick="selectAmount(this, 500)">
+                            <h4>500 MB</h4>
+                            <p>Medium</p>
+                        </div>
+                        <div class="gift-amount" onclick="selectAmount(this, 1024)">
+                            <h4>1 GB</h4>
+                            <p>Large</p>
+                        </div>
+                        <div class="gift-amount" onclick="selectAmount(this, 2560)">
+                            <h4>2.5 GB</h4>
+                            <p>Extra Large</p>
+                        </div>
+                        <div class="gift-amount" onclick="selectAmount(this, 5120)">
+                            <h4>5 GB</h4>
+                            <p>Maximum</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="balance-display">
+                    <h2 id="availableBalance">500 MB</h2>
+                    <p>Your Available Balance</p>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-edit"></i> Custom Amount (MB)</label>
+                    <input type="number" placeholder="Or enter custom amount in MB" id="customAmount" min="1" max="5120">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-comment"></i> Message (Optional)</label>
+                    <input type="text" placeholder="Add a sweet message..." id="giftMessage" maxlength="100">
+                </div>
+                <button type="submit" class="btn btn-primary auth-btn">
+                    <i class="fas fa-paper-plane"></i> Send Gift
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================
+         CALCULATOR MODAL
+         ============================================ -->
+    <div class="modal-overlay" id="calculatorModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-calculator"></i> Data Calculator</h3>
+                <button class="modal-close" onclick="closeModal('calculatorModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label>Activity</label>
+                <select id="calcActivity" onchange="calculateData()">
+                    <option value="youtube">📺 YouTube (1 hour HD)</option>
+                    <option value="netflix">🎬 Netflix (1 hour)</option>
+                    <option value="spotify">🎵 Spotify Music (1 hour)</option>
+                    <option value="instagram">📸 Instagram (30 min)</option>
+                    <option value="facebook">📘 Facebook (30 min)</option>
+                    <option value="gaming">🎮 Online Gaming (1 hour)</option>
+                    <option value="browsing">🌐 Web Browsing (1 hour)</option>
+                    <option value="videoCall">📹 Video Call (1 hour)</option>
+                    <option value="whatsapp">💬 WhatsApp (1 hour)</option>
+                    <option value="download">⬇️ File Download</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Duration / Amount</label>
+                <input type="number" placeholder="Enter hours or size in MB" id="calcDuration" value="1" oninput="calculateData()">
+            </div>
+            <div class="calculator-result">
+                <h4 id="calcResult">~1 GB</h4>
+                <p>Estimated Data Usage</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         USER LOOKUP MODAL
+         ============================================ -->
+    <div class="modal-overlay" id="lookupModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-search"></i> User Lookup</h3>
+                <button class="modal-close" onclick="closeModal('lookupModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label>Enter Phone Number</label>
+                <input type="tel" placeholder="Enter 10-digit phone number" id="lookupPhoneInput" maxlength="10">
+            </div>
+            <button class="btn btn-primary auth-btn" onclick="performUserLookup()">
+                <i class="fas fa-search"></i> Search User
+            </button>
+            <div class="user-result" id="lookupResult" style="margin-top: 20px;">
+                <h4 id="lookupResultName"></h4>
+                <p id="lookupResultBrand"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SPLIT DATA MODAL
+         ============================================ -->
+    <div class="modal-overlay" id="splitModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-users"></i> Split Data</h3>
+                <button class="modal-close" onclick="closeModal('splitModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label>Total Data (MB)</label>
+                <input type="number" placeholder="Enter total data" id="splitTotal" oninput="calculateSplit()">
+            </div>
+            <div class="form-group">
+                <label>Number of Friends</label>
+                <input type="number" placeholder="How many friends?" id="splitCount" value="2" oninput="calculateSplit()">
+            </div>
+            <div class="calculator-result">
+                <h4 id="splitResult">0 MB</h4>
+                <p>Per Person</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         USAGE TRACKER MODAL
+         ============================================ -->
+    <div class="modal-overlay" id="usageModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-chart-pie"></i> Usage Tracker</h3>
+                <button class="modal-close" onclick="closeModal('usageModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label>Select Activity</label>
+                <select id="usageActivity">
+                    <option value="social">📱 Social Media (Instagram, FB, Twitter)</option>
+                    <option value="streaming">🎬 Video Streaming (YouTube, Netflix)</option>
+                    <option value="music">🎵 Music Streaming (Spotify, Gaana)</option>
+                    <option value="gaming">🎮 Online Gaming</option>
+                    <option value="browsing">🌐 Web Browsing</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Daily Usage Time (hours)</label>
+                <input type="number" id="usageHours" value="2" oninput="calculateUsage()">
+            </div>
+            <div class="form-group">
+                <label>Days in Month</label>
+                <input type="number" id="usageDays" value="30" oninput="calculateUsage()">
+            </div>
+            <div class="calculator-result">
+                <h4 id="usageResult">0 MB</h4>
+                <p>Monthly Data Required</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         EXPIRY ALERT MODAL
+         ============================================ -->
+    <div class="modal-overlay" id="expiryModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-bell"></i> Expiry Alert</h3>
+                <button class="modal-close" onclick="closeModal('expiryModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="form-group">
+                <label>Data Expiry Date</label>
+                <input type="date" id="expiryDate">
+            </div>
+            <div class="form-group">
+                <label>Remind Me Before</label>
+                <select id="remindBefore">
+                    <option value="1">1 Day Before</option>
+                    <option value="3">3 Days Before</option>
+                    <option value="7">7 Days Before</option>
+                </select>
+            </div>
+            <button class="btn btn-primary auth-btn" onclick="setExpiryAlert()">
+                <i class="fas fa-bell"></i> Set Alert
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================
+         RECEIVE MODAL
+         ============================================ -->
+    <div class="modal-overlay" id="receiveModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-download"></i> Receive Gift</h3>
+                <button class="modal-close" onclick="closeModal('receiveModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="balance-display">
+                <h2 id="currentBalance">0 MB</h2>
+                <p>Your Current Balance</p>
+            </div>
+            <p style="text-align: center; color: #888; margin: 20px 0;">
+                Share your phone number with friends so they can send you gifts!
+            </p>
+            <div class="form-group">
+                <label>Your Phone Number (for friends to find you)</label>
+                <input type="tel" id="myPhoneDisplay" readonly style="background: rgba(108, 99, 255, 0.1);">
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            createParticles();
+            loadUserData();
+            loadChatUsers();
+            loadHistory();
+            loadNotifications();
+            checkAuth();
+        });
+
+        // Create stars for background
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--duration', (2 + Math.random() * 3) + 's');
+                star.style.setProperty('--delay', Math.random() * 2 + 's');
+                container.appendChild(star);
+            }
+        }
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.setProperty('--duration', (10 + Math.random() * 20) + 's');
+                particle.style.setProperty('--delay', Math.random() * 10 + 's');
+                container.appendChild(particle);
+            }
+        }
+
+        // ============================================
+        // USER DATA MANAGEMENT
+        // ============================================
+
+        let currentUser = null;
+        let selectedAmount = 0;
+        let selectedChatUser = null;
+        let historyFilter = 'all';
+
+        // Check authentication
+        function checkAuth() {
+            const savedUser = localStorage.getItem('ig_currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUIForLoggedInUser();
+            } else {
+                updateUIForLoggedOutUser();
+            }
+        }
+
+        // Update UI for logged in user
+        function updateUIForLoggedInUser() {
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('signupBtn').style.display = 'none';
+            document.getElementById('profileBtn').style.display = 'inline-flex';
+            document.getElementById('logoutBtn').style.display = 'inline-flex';
+            document.getElementById('notifBtn').style.display = 'inline-flex';
+            
+            // Update profile
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('profilePhone').innerHTML = `<i class="fas fa-phone"></i> ${currentUser.phone}`;
+            document.getElementById('profileAvatar').innerHTML = `<i class="fas fa-user"></i>`;
+            
+            // Update balance
+            document.getElementById('availableBalance').textContent = formatData(currentUser.balance);
+            document.getElementById('currentBalance').textContent = formatData(currentUser.balance);
+            document.getElementById('myPhoneDisplay').value = currentUser.phone;
+            
+            // Update stats
+            updateProfileStats();
+            updateMyBrand();
+        }
+
+        // Update UI for logged out user
+        function updateUIForLoggedOutUser() {
+            document.getElementById('loginBtn').style.display = 'inline-flex';
+            document.getElementById('signupBtn').style.display = 'inline-flex';
+            document.getElementById('profileBtn').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('notifBtn').style.display = 'none';
+        }
+
+        // Update profile stats
+        function updateProfileStats() {
+            if (!currentUser) return;
+            
+            let sent = 0, received = 0;
+            const history = JSON.parse(localStorage.getItem('ig_history') || '[]');
+            
+            history.forEach(item => {
+                if (item.senderId === currentUser.phone) sent += item.amount;
+                if (item.receiverId === currentUser.phone) received += item.amount;
+            });
+            
+            document.getElementById('profileSent').textContent = formatData(sent);
+            document.getElementById('profileReceived').textContent = formatData(received);
+            document.getElementById('profileGifts').textContent = history.filter(h => 
+                h.senderId === currentUser.phone || h.receiverId === currentUser.phone
+            ).length;
+        }
+
+        // Update My Brand section
+        function updateMyBrand() {
+            if (!currentUser) return;
+            
+            const brandCard = document.getElementById('myBrandCard');
+            brandCard.className = 'brand-card ' + currentUser.brand.toLowerCase();
+            document.getElementById('myBrandName').textContent = currentUser.brand;
+            
+            let sent = 0, received = 0;
+            const history = JSON.parse(localStorage.getItem('ig_history') || '[]');
+            
+            history.forEach(item => {
+                if (item.senderId === currentUser.phone) sent += item.amount;
+                if (item.receiverId === currentUser.phone) received += item.amount;
+            });
+            
+            document.getElementById('myBrandSent').textContent = formatData(sent);
+            document.getElementById('myBrandReceived').textContent = formatData(received);
+        }
+
+        // Load user data (simulated database)
+        function loadUserData() {
+            // Initialize with sample users if not exists
+            if (!localStorage.getItem('ig_users')) {
+                const users = [
+                    { phone: '9876543210', name: 'Rahul Sharma', email: 'rahul@email.com', brand: 'Jio', balance: 5120, password: 'pass123' },
+                    { phone: '9876543211', name: 'Priya Patel', email: 'priya@email.com', brand: 'Airtel', balance: 3500, password: 'pass123' },
+                    { phone: '9876543212', name: 'Amit Kumar', email: 'amit@email.com', brand: 'Vi', balance: 2048, password: 'pass123' },
+                    { phone: '9876543213', name: 'Sneha Gupta', email: 'sneha@email.com', brand: 'BSNL', balance: 1500, password: 'pass123' },
+                    { phone: '9876543214', name: 'Vikram Singh', email: 'vikram@email.com', brand: 'Jio', balance: 4500, password: 'pass123' },
+                    { phone: '9876543215', name: 'Anjali Verma', email: 'anjali@email.com', brand: 'Airtel', balance: 2800, password: 'pass123' },
+                    { phone: '9876543216', name: 'Rajesh Iyer', email: 'rajesh@email.com', brand: 'Vi', balance: 3200, password: 'pass123' },
+                    { phone: '9876543217', name: 'Kavita Reddy', email: 'kavita@email.com', brand: 'BSNL', balance: 1800, password: 'pass123' }
+                ];
+                localStorage.setItem('ig_users', JSON.stringify(users));
+            }
+        }
+
+        // ============================================
+        // AUTHENTICATION HANDLERS
+        // ============================================
+
+        // Handle Login
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const users = JSON.parse(localStorage.getItem('ig_users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('ig_currentUser', JSON.stringify(user));
+                updateUIForLoggedInUser();
+                showPage('home');
+                showToast('success', 'Welcome Back!', `Hello ${user.name}, you're now logged in!`);
+            } else {
+                showToast('error', 'Login Failed', 'Invalid email or password. Please try again.');
+            }
+        }
+
+        // Handle Signup
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const phone = document.getElementById('signupPhone').value;
+            const brand = document.getElementById('signupBrand').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            
+            if (phone.length !== 10) {
+                showToast('error', 'Invalid Phone', 'Please enter a valid 10-digit phone number.');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('ig_users') || '[]');
+            
+            if (users.find(u => u.email === email)) {
+                showToast('error', 'Email Exists', 'This email is already registered.');
+                return;
+            }
+            
+            if (users.find(u => u.phone === phone)) {
+                showToast('error', 'Phone Exists', 'This phone number is already registered.');
+                return;
+            }
+            
+            const newUser = {
+                phone,
+                name,
+                email,
+                brand,
+                password,
+                balance: 5000, // Welcome bonus
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('ig_users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('ig_currentUser', JSON.stringify(newUser));
+            updateUIForLoggedInUser();
+            showPage('home');
+            showToast('success', 'Account Created!', `Welcome ${name}! You received 5GB welcome bonus!`);
+            
+            // Add notification
+            addNotification('gift', 'Welcome Gift!', 'You received 5GB bonus data to get started!');
+        }
+
+        // Handle Google Login (simulated)
+        function handleGoogleLogin() {
+            showToast('info', 'Google Login', 'Google authentication would happen here. For demo, please use email login.');
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('ig_currentUser');
+            updateUIForLoggedOutUser();
+            showPage('home');
+            showToast('info', 'Logged Out', 'You have been logged out successfully.');
+        }
+
+        // ============================================
+        // NAVIGATION
+        // ============================================
+
+        // Show page
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const page = document.getElementById(pageId + 'Page');
+            if (page) {
+                page.classList.add('active');
+            }
+            
+            // Update nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Close mobile menu
+            document.getElementById('navLinks').classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Load page specific data
+            if (pageId === 'profile') {
+                loadProfileData();
+            }
+            if (pageId === 'history') {
+                loadHistory();
+            }
+            if (pageId === 'notifications') {
+                loadNotifications();
+            }
+            if (pageId === 'chat') {
+                loadChatUsers();
+            }
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // ============================================
+        // GIFT FUNCTIONALITY
+        // ============================================
+
+        // Open gift modal
+        function openGiftModal() {
+            if (!currentUser) {
+                showPage('login');
+                showToast('info', 'Login Required', 'Please login to send gifts.');
+                return;
+            }
+            document.getElementById('giftModal').classList.add('active');
+            document.getElementById('availableBalance').textContent = formatData(currentUser.balance);
+        }
+
+        // Close gift modal
+        function closeGiftModal() {
+            document.getElementById('giftModal').classList.remove('active');
+            document.getElementById('recipientPhone').value = '';
+            document.getElementById('customAmount').value = '';
+            document.getElementById('giftMessage').value = '';
+            document.getElementById('userResult').classList.remove('show');
+            document.querySelectorAll('.gift-amount').forEach(a => a.classList.remove('selected'));
+            selectedAmount = 0;
+        }
+
+        // Select gift amount
+        function selectAmount(element, amount) {
+            document.querySelectorAll('.gift-amount').forEach(a => a.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedAmount = amount;
+            document.getElementById('customAmount').value = '';
+        }
+
+        // Lookup user by phone
+        function lookupUser() {
+            const phone = document.getElementById('recipientPhone').value;
+            const result = document.getElementById('userResult');
+            
+            if (phone.length === 10) {
+                const users = JSON.parse(localStorage.getItem('ig_users') || '[]');
+                const user = users.find(u => u.phone === phone);
+                
+                if (user) {
+                    document.getElementById('lookupName').textContent = user.name;
+                    document.getElementById('lookupBrand').textContent = `📡 ${user.brand} User`;
+                    result.classList.add('show');
+                    result.classList.remove('error');
+                } else {
+                    document.getElementById('lookupName').textContent = 'User Not Found';
+                    document.getElementById('lookupBrand').textContent = 'This user is not registered on IG';
+                    result.classList.add('show', 'error');
+                }
+            } else {
+                result.classList.remove('show');
+            }
+        }
+
+        // Send gift
+        function sendGift(event) {
+            event.preventDefault();
+            
+            if (!currentUser) {
+                showToast('error', 'Error', 'Please login first.');
+                return;
+            }
+            
+            const recipientPhone = document.getElementById('recipientPhone').value;
+            const customAmount = parseInt(document.getElementById('customAmount').value) || 0;
+            const message = document.getElementById('giftMessage').value;
+            
+            const amount = customAmount || selectedAmount;
+            
+            if (!amount || amount <= 0) {
+                showToast('error', 'Invalid Amount', 'Please select or enter an amount.');
+                return;
+            }
+            
+            if (recipientPhone === currentUser.phone) {
+                showToast('error', 'Error', 'You cannot send gift to yourself!');
+                return;
+            }
+            
+            if (amount > currentUser.balance) {
+                showToast('error', 'Insufficient Balance', 'You don\'t have enough data to send.');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('ig_users') || '[]');
+            const recipient = users.find(u => u.phone === recipientPhone);
+            
+            if (!recipient) {
+                showToast('error', 'User Not Found', 'The recipient is not registered on IG.');
+                return;
+            }
+            
+            if (recipient.brand !== currentUser.brand) {
+                showToast('error', 'Brand Mismatch', `You can only send gifts to ${currentUser.brand} users!`);
+                return;
+            }
+            
+            // Process gift
+            const senderIndex = users.findIndex(u => u.phone === currentUser.phone);
+            const receiverIndex = users.findIndex(u => u.phone === recipientPhone);
+            
+            users[senderIndex].balance -= amount;
+            users[receiverIndex].balance += amount;
+            
+            localStorage.setItem('ig_users', JSON.stringify(users));
+            
+            // Update current user
+            currentUser.balance -= amount;
+            localStorage.setItem('ig_currentUser', JSON.stringify(currentUser));
+            
+            // Save transaction
+            const transaction = {
+                id: Date.now(),
+                senderId: currentUser.phone,
+                senderName: currentUser.name,
+                receiverId: recipientPhone,
+                receiverName: recipient.name,
+                amount,
+                message,
+                brand: currentUser.brand,
+                timestamp: new Date().toISOString()
+            };
+            
+            const history = JSON.parse(localStorage.getItem('ig_history') || '[]');
+            history.unshift(transaction);
+            localStorage.setItem('ig_history', JSON.stringify(history));
+            
+            // Update UI
+            document.getElementById('availableBalance').textContent = formatData(currentUser.balance);
+            
+            // Add notification for recipient
+            addNotification('gift', 'New Gift!', `${currentUser.name} sent you ${formatData(amount)}!`);
+            
+            closeGiftModal();
+            showToast('success', 'Gift Sent!', `You successfully sent ${formatData(amount)} to ${recipient.name}!`);
+        }
+
+        // ============================================
+        // HISTORY
+        // ============================================
+
+        // Load history
+        function loadHistory() {
+            const history = JSON.parse(localStorage.getItem('ig_history') || '[]');
+            const container = document.getElementById('historyContainer');
+            const profileContainer = document.getElementById('profileHistoryContainer');
+            
+            let filteredHistory = history;
+            if (currentUser) {
+                if (historyFilter === 'sent') {
+                    filteredHistory = history.filter(h => h.senderId === currentUser.phone);
+                } else if (historyFilter === 'received') {
+                    filteredHistory = history.filter(h => h.receiverId === currentUser.phone);
+                }
+            }
+            
+            if (filteredHistory.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-history"></i>
+                        <h3>No Transactions Yet</h3>
+                        <p>Your gift history will appear here once you start gifting.</p>
+                    </div>
+                `;
+                profileContainer.innerHTML = container.innerHTML;
+                return;
+            }
+            
+            let html = '';
+            filteredHistory.forEach(item => {
+                const isSent = currentUser && item.senderId === currentUser.phone;
+                const otherPerson = isSent ? item.receiverName : item.senderName;
+                
+                html += `
+                    <div class="history-item">
+                        <div class="history-icon ${isSent ? 'sent' : 'received'}">
+                            <i class="fas fa-arrow-${isSent ? 'up' : 'down'}"></i>
+                        </div>
+                        <div class="history-details">
+                            <h4>${isSent ? 'Sent to' : 'Received from'} ${otherPerson}</h4>
+                            <p>${item.message || 'No message'} • ${item.brand}</p>
+                        </div>
+                        <div class="history-amount">
+                            <h4>${isSent ? '-' : '+'}${formatData(item.amount)}</h4>
+                            <p>${formatDate(item.timestamp)}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            profileContainer.innerHTML = html;
+        }
+
+        // Filter history
+        function filterHistory(filter) {
+            historyFilter = filter;
+            document.querySelectorAll('#historyPage .tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            loadHistory();
+        }
+
+        // ============================================
+        // CHAT
+        // ============================================
+
+        // Load chat users
+        function loadChatUsers() {
+            const users = JSON.parse(localStorage.getItem('ig_users') || '[]');
+            const container = document.getElementById('chatUsersList');
+            
+            let html = '';
+            users.forEach(user => {
+                if (currentUser && user.phone === currentUser.phone) return;
+                
+                html += `
+                    <div class="chat-user" onclick="openChat('${user.phone}', '${user.name}', '${user.brand}')">
+                        <div class="chat-user-avatar">
+                            ${user.name.charAt(0).toUpperCase()}
+                            <div class="online-indicator"></div>
+                        </div>
+                        <div class="chat-user-info">
+                            <h4>${user.name}</h4>
+                            <p>📡 ${user.brand}</p>
+                        </div>
+                        <div class="chat-user-meta">
+                            <span class="time">2 min ago</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            if (!html) {
+                html = `
+                    <div class="empty-state" style="padding: 40px 20px;">
+                        <i class="fas fa-users"></i>
+                        <h3>No Users</h3>
+                        <p>No other users available</p>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+
+        // Open chat
+        function openChat(phone, name, brand) {
+            selectedChatUser = { phone, name, brand };
+            
+            document.getElementById('chatHeader').innerHTML = `
+                <div class="chat-user-avatar">
+                    ${name.charAt(0).toUpperCase()}
+                    <div class="online-indicator"></div>
+                </div>
+                <div class="chat-header-info">
+                    <h3>${name}</h3>
+                    <p>📡 ${brand} • Online</p>
+                </div>
+                <div class="chat-header-actions">
+                    <button><i class="fas fa-phone"></i></button>
+                    <button><i class="fas fa-gift" onclick="openGiftModal(); document.getElementById('recipientPhone').value='${phone}'; lookupUser();"></i></button>
+                </div>
+            `;
+            
+            loadMessages(phone);
+        }
+
+        // Load messages (simulated)
+        function loadMessages(phone) {
+            const messages = JSON.parse(localStorage.getItem('ig_messages') || '{}');
+            const userMessages = messages[phone] || [];
+            const container = document.getElementById('chatMessages');
+            
+            if (userMessages.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-chat">
+                        <i class="fas fa-comment-dots"></i>
+                        <p>Start a conversation with ${selectedChatUser.name}</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            userMessages.forEach(msg => {
+                const isSent = msg.from === 'me';
+                html += `
+                    <div class="message ${isSent ? 'sent' : 'received'}">
+                        ${msg.text}
+                        <span class="message-time">${msg.time}</span>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Send message
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            
+            if (!text || !selectedChatUser) return;
+            
+            const messages = JSON.parse(localStorage.getItem('ig_messages') || '{}');
+            if (!messages[selectedChatUser.phone]) {
+                messages[selectedChatUser.phone] = [];
+            }
+            
+            const msg = {
+                from: 'me',
+                text,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+            
+            messages[selectedChatUser.phone].push(msg);
+            
+            // Simulate reply
+            setTimeout(() => {
+                const reply = {
+                    from: 'them',
+                    text: getAutoReply(),
+                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                };
+                messages[selectedChatUser.phone].push(reply);
+                localStorage.setItem('ig_messages', JSON.stringify(messages));
+                loadMessages(selectedChatUser.phone);
+            }, 1500);
+            
+            localStorage.setItem('ig_messages', JSON.stringify(messages));
+            loadMessages(selectedChatUser.phone);
+            input.value = '';
+        }
+
+        // Auto reply
+        function getAutoReply() {
+            const replies = [
+                'Thanks for the message! 😊',
+                'Hey! How are you?',
+                'That\'s great! 👍',
+                'I\'ll check it out.',
+                'Did you send me some data? 📱',
+                'Let me see...',
+                'Okay, noted!',
+                'Awesome! 🎉',
+                'Sure, no problem!',
+                'Talk to you later!'
+            ];
+            return replies[Math.floor(Math.random() * replies.length)];
+        }
+
+        // Handle enter key
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Search users
+        function searchUsers(query) {
+            const users = document.querySelectorAll('.chat-user');
+            users.forEach(user => {
+                const name = user.querySelector('h4').textContent.toLowerCase();
+                if (name.includes(query.toLowerCase())) {
+                    user.style.display = 'flex';
+                } else {
+                    user.style.display = 'none';
+                }
+            });
+        }
+
+        // ============================================
+        // NOTIFICATIONS
+        // ============================================
+
+        // Load notifications
+        function loadNotifications() {
+            const notifications = JSON.parse(localStorage.getItem('ig_notifications') || '[]');
+            const container = document.getElementById('notificationsList');
+            
+            if (notifications.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-bell"></i>
+                        <h3>No Notifications</h3>
+                        <p>You're all caught up! Notifications will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            notifications.forEach(notif => {
+                const iconClass = notif.type === 'gift' ? 'gift' : 
+                                  notif.type === 'alert' ? 'alert' : 'system';
+                const icon = notif.type === 'gift' ? 'fa-gift' :
+                             notif.type === 'alert' ? 'fa-exclamation-circle' : 'fa-cog';
+                
+                html += `
+                    <div class="notification-item ${notif.read ? '' : 'unread'}" onclick="markNotificationRead(${notif.id})">
+                        <div class="notification-icon ${iconClass}">
+                            <i class="fas ${icon}"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>${notif.title}</h4>
+                            <p>${notif.message}</p>
+                        </div>
+                        <span class="notification-time">${formatDate(notif.timestamp)}</span>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            document.getElementById('notifBadge').textContent = notifications.filter(n => !n.read).length;
+        }
+
+        // Add notification
+        function addNotification(type, title, message) {
+            const notifications = JSON.parse(localStorage.getItem('ig_notifications') || '[]');
+            notifications.unshift({
+                id: Date.now(),
+                type,
+                title,
+                message,
+                read: false,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('ig_notifications', JSON.stringify(notifications));
+            loadNotifications();
+        }
+
+        // Mark notification as read
+        function markNotificationRead(id) {
+            const notifications = JSON.parse(localStorage.getItem('ig_notifications') || '[]');
+            const index = notifications.findIndex(n => n.id === id);
+            if (index !== -1) {
+                notifications[index].read = true;
+                localStorage.setItem('ig_notifications', JSON.stringify(notifications));
+                loadNotifications();
+            }
+        }
+
+        // ============================================
+        // TOOLS
+        // ============================================
+
+        // Open calculator
+        function openCalculator() {
+            if (!currentUser) {
+                showPage('login');
+                showToast('info', 'Login Required', 'Please login to use tools.');
+                return;
+            }
+            document.getElementById('calculatorModal').classList.add('active');
+            calculateData();
+        }
+
+        // Calculate data usage
+        function calculateData() {
+            const activity = document.getElementById('calcActivity').value;
+            const duration = parseFloat(document.getElementById('calcDuration').value) || 1;
+            
+            const rates = {
+                youtube: 1.5 * 1024, // 1.5 GB per hour
+                netflix: 3 * 1024, // 3 GB per hour
+                spotify: 0.15 * 1024, // 150 MB per hour
+                instagram: 0.72 * 1024, // 720 MB per 30 min
+                facebook: 0.5 * 1024, // 500 MB per 30 min
+                gaming: 2 * 1024, // 2 GB per hour
+                browsing: 0.05 * 1024, // 50 MB per hour
+                videoCall: 3 * 1024, // 3 GB per hour
+                whatsapp: 0.1 * 1024, // 100 MB per hour
+                download: 1 // MB per MB (user input)
+            };
+            
+            const usage = rates[activity] * duration;
+            document.getElementById('calcResult').textContent = formatData(usage);
+        }
+
+        // Open usage tracker
+        function openUsageTracker() {
+            if (!currentUser) {
+                showPage('login');
+                showToast('info', 'Login Required', 'Please login to use tools.');
+                return;
+            }
+            document.getElementById('usageModal').classList.add('active');
+            calculateUsage();
+        }
+
+        // Calculate usage
+        function calculateUsage() {
+            const activity = document.getElementById('usageActivity').value;
+            const hours = parseFloat(document.getElementById('usageHours').value) || 2;
+            const days = parseInt(document.getElementById('usageDays').value) || 30;
+            
+            const rates = {
+                social: 720, // MB per day
+                streaming: 3000, // MB per day
+                music: 150, // MB per day
+                gaming: 2000, // MB per day
+                browsing: 50 // MB per day
+            };
+            
+            const daily = rates[activity] * hours;
+            const monthly = daily * days;
+            document.getElementById('usageResult').textContent = formatData(monthly);
+        }
+
+        // Open expiry alert
+        function openExpiryAlert() {
+            if (!currentUser) {
+                showPage('login');
+                showToast('info', 'Login Required', 'Please login to use tools.');
+                return;
+            }
+            document.getElementById('expiryModal').classList.add('active');
+        }
+
+        // Set expiry alert
+        function setExpiryAlert() {
+            const date = document.getElementById('expiryDate').value;
+            const remind = document.getElementById('remindBefore').value;
+            
+            if (!date) {
+                showToast('error', 'Error', 'Please select an expiry date.');
+                return;
+            }
+            
+            showToast('success', 'Alert Set!', `You will be reminded ${remind} day(s) before ${date}`);
+            closeModal('expiryModal');
+        }
+
+        // Open split data
+        function openSplitData() {
+            if (!currentUser) {
+                showPage('login');
+                showToast('info', 'Login Required', 'Please login to use tools.');
+                return;
+            }
+            document.getElementById('splitModal').classList.add('active');
+        }
+
+        // Calculate split
+        function calculateSplit() {
+            const total = parseInt(document.getElementById('splitTotal').value) || 0;
+            const count = parseInt(document.getElementById('splitCount').value) || 1;
+            const perPerson = Math.floor(total / count);
+            document.getElementById('splitResult').textContent = formatData(perPerson);
+        }
+
+        // Open user lookup
+        function openUserLookup() {
+            if (!currentUser) {
+                showPage('login');
+                showToast('info', 'Login Required', 'Please login to use tools.');
+                return;
+            }
+            document.getElementById('lookupModal').classList.add('active');
+        }
+
+        // Perform user lookup
+        function performUserLookup() {
+            const phone = document.getElementById('lookupPhoneInput').value;
+            const result = document.getElementById('lookupResult');
+            
+            if (phone.length !== 10) {
+                showToast('error', 'Invalid', 'Please enter a valid 10-digit phone number.');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('ig_users') || '[]');
+            const user = users.find(u => u.phone === phone);
+            
+            if (user) {
+                document.getElementById('lookupResultName').textContent = user.name;
+                document.getElementById('lookupResultBrand').textContent = `📡 ${user.brand} User • Balance: ${formatData(user.balance)}`;
+                result.classList.add('show');
+                result.classList.remove('error');
+            } else {
+                document.getElementById('lookupResultName').textContent = 'User Not Found';
+                document.getElementById('lookupResultBrand').textContent = 'This user is not registered on IG';
+                result.classList.add('show', 'error');
+            }
+        }
+
+        // ============================================
+        // OTHER FUNCTIONS
+        // ============================================
+
+        // Select brand
+        function selectBrand(brand) {
+            if (!currentUser) {
+                showPage('login');
+                showToast('info', 'Login Required', 'Please login to view brand details.');
+                return;
+            }
+            
+            if (currentUser.brand !== brand) {
+                showToast('info', 'Brand Info', `You are a ${currentUser.brand} user. You can only gift to ${currentUser.brand} users.`);
+            } else {
+                showToast('success', 'Your Brand!', `You are a ${brand} user. Start gifting to other ${brand} users!`);
+            }
+        }
+
+        // Open receive modal
+        function openReceiveModal() {
+            if (!currentUser) {
+                showPage('login');
+                showToast('info', 'Login Required', 'Please login to receive gifts.');
+                return;
+            }
+            document.getElementById('receiveModal').classList.add('active');
+            document.getElementById('currentBalance').textContent = formatData(currentUser.balance);
+            document.getElementById('myPhoneDisplay').value = currentUser.phone;
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Show tab
+        function showTab(tabName) {
+            document.querySelectorAll('.history-list').forEach(tab => tab.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName + 'Tab').style.display = 'block';
+            event.target.classList.add('active');
+        }
+
+        // Load profile data
+        function loadProfileData() {
+            if (!currentUser) return;
+            updateProfileStats();
+            updateMyBrand();
+            loadHistory();
+        }
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+
+        // Format data size
+        function formatData(mb) {
+            if (mb >= 1024) {
+                const gb = mb / 1024;
+                return gb >= 1 ? gb.toFixed(1) + ' GB' : mb + ' MB';
+            }
+            return mb + ' MB';
+        }
+
+        // Format date
+        function formatDate(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = now - date;
+            
+            if (diff < 60000) return 'Just now';
+            if (diff < 3600000) return Math.floor(diff / 60000) + ' min ago';
+            if (diff < 86400000) return Math.floor(diff / 3600000) + ' hours ago';
+            if (diff < 604800000) return Math.floor(diff / 86400000) + ' days ago';
+            
+            return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        }
+
+        // Show toast notification
+        function showToast(type, title, message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = type === 'success' ? 'fa-check-circle' :
+                         type === 'error' ? 'fa-times-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = `
+                <i class="fas ${icon}"></i>
+                <div class="toast-content">
+                    <h4>${title}</h4>
+                    <p>${message}</p>
+                </div>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'toastSlide 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize calculator
+        calculateData();
+    </script>
+</body>
+</html>
